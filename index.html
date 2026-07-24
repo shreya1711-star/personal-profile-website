@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya Singh — AI/ML Engineer in the making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101826;
+    --paper:#F7F8F5;
+    --paper-dim:#ECEEE8;
+    --teal:#1FB6A6;
+    --teal-deep:#0E7C71;
+    --coral:#FF6F59;
+    --line:#D8DAD2;
+    --mono: 'JetBrains Mono', monospace;
+    --sora: 'Sora', sans-serif;
+    --inter: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--inter);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--teal); color:#fff;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(247,248,245,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--teal-deep);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:13px;}
+  .navlinks a{text-decoration:none; color:var(--ink); opacity:0.7; transition:opacity 0.2s;}
+  .navlinks a:hover, .navlinks a:focus-visible{opacity:1; color:var(--teal-deep);}
+  .navlinks a:focus-visible{outline:2px solid var(--teal); outline-offset:4px;}
+
+  /* HERO */
+  .hero{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+    padding:80px 6vw 60px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:44px; gap:36px;}
+    .hero-visual{order:-1; margin:0 auto;}
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--teal-deep);
+    letter-spacing:0.04em;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px rgba(31,182,166,0.18);
+  }
+
+  h1{
+    font-family:var(--sora);
+    font-weight:800;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1 .accent{color:var(--teal-deep); font-style:normal;}
+
+  .role-line{
+    font-family:var(--mono);
+    font-size:16px;
+    color:#4A5262;
+    margin-bottom:26px;
+  }
+  .role-line .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--coral);
+    margin-left:2px; vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* terminal card */
+  .terminal{
+    background:var(--ink);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 40px -20px rgba(16,24,38,0.35);
+    max-width:560px;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    background:#1B2434;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-bar .term-tab{
+    margin-left:10px; font-family:var(--mono); font-size:12px; color:#8993A6;
+  }
+  .term-body{
+    padding:20px 22px 24px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    color:#CFE8E4;
+  }
+  .term-body .c1{color:#7C8AA5;}
+  .term-body .c2{color:#FF9E7A;}
+  .term-body .c3{color:#8CE0D3;}
+  .term-body .c4{color:#F4D06F;}
+  .term-body p{margin:0 0 6px;}
+
+  /* HERO VISUAL / AVATAR */
+  .hero-visual{
+    width:min(340px, 80vw);
+    aspect-ratio:1/1;
+    position:relative;
+  }
+  .avatar-glow{
+    position:absolute; inset:-6%;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--teal), var(--coral), var(--teal));
+    filter:blur(0.5px);
+    opacity:0.9;
+  }
+  .avatar-ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    background:var(--paper);
+  }
+
+  /* SECTION SHELL */
+  section{padding:70px 6vw; max-width:1200px; margin:0 auto;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .section-head .idx{font-family:var(--mono); color:var(--teal-deep); font-size:14px;}
+  .section-head h2{
+    font-family:var(--sora); font-weight:700; font-size:1.7rem; margin:0;
+  }
+  .section-head::after{
+    content:""; flex:1; height:1px; background:var(--line);
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:0;}
+  .about-text{
+    font-size:1.05rem; color:#2B3546; max-width:760px;
+  }
+  .about-text p{margin:0 0 16px;}
+  .focus-tag{
+    display:inline-block; font-family:var(--mono); font-size:12.5px;
+    background:var(--paper-dim); border:1px solid var(--line);
+    padding:4px 10px; border-radius:6px; margin:14px 6px 0 0; color:#334;
+  }
+
+  /* SKILLS */
+  .skills-wrap{display:flex; flex-direction:column; gap:14px;}
+  .skill-row{
+    display:grid; grid-template-columns:190px 1fr auto; align-items:center; gap:16px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-name{font-family:var(--sora); font-weight:600; font-size:15px;}
+  .skill-track{
+    height:6px; background:var(--paper-dim); border-radius:99px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .skill-fill{
+    height:100%; border-radius:99px;
+    background:linear-gradient(90deg, var(--teal-deep), var(--teal));
+    width:0%;
+    transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  .skill-pct{font-family:var(--mono); font-size:12.5px; color:#5B6472; width:34px; text-align:right;}
+
+  /* what I'm building toward */
+  .mission{
+    background:var(--ink); color:#E9EDEF; border-radius:16px;
+    padding:44px clamp(20px,5vw,56px); margin-top:10px;
+  }
+  .mission h3{
+    font-family:var(--sora); font-size:1.3rem; margin:0 0 12px; color:#fff;
+  }
+  .mission p{color:#B9C2CC; max-width:680px; margin:0; font-size:1rem;}
+  .mission .mono-note{
+    font-family:var(--mono); color:var(--teal); font-size:13px; margin-bottom:14px; display:block;
+  }
+
+  /* CONTACT */
+  .contact-card{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:760px){.contact-card{grid-template-columns:1fr;}}
+  .contact-item{
+    border:1px solid var(--line); border-radius:12px; padding:22px;
+    background:#fff;
+    transition:transform 0.2s ease, border-color 0.2s ease;
+  }
+  .contact-item:hover{transform:translateY(-3px); border-color:var(--teal);}
+  .contact-item .label{
+    font-family:var(--mono); font-size:12px; color:var(--teal-deep); margin-bottom:8px; display:block;
+  }
+  .contact-item .value{font-family:var(--sora); font-weight:600; font-size:15px; word-break:break-word;}
+  .contact-item a{text-decoration:none;}
+  .contact-item a:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  footer{
+    padding:28px 6vw 40px; text-align:center;
+    font-family:var(--mono); font-size:12px; color:#8B92A0;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">shreya<span>.singh</span></div>
+  <div class="navlinks">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">available for internships</div>
+    <h1>Shreya Singh<br><span class="accent">builds with ML.</span></h1>
+    <div class="role-line">B.Tech CSE — AI &amp; Machine Learning, 3rd Year<span class="cursor"></span></div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#FF6058;"></div>
+        <div class="term-dot" style="background:#FFBD2E;"></div>
+        <div class="term-dot" style="background:#28C93F;"></div>
+        <span class="term-tab">shreya.py</span>
+      </div>
+      <div class="term-body">
+        <p><span class="c1">"""</span></p>
+        <p><span class="c3">Currently pursuing a B.Tech in Computer Science</span></p>
+        <p><span class="c3">Engineering, specialising in AI &amp; ML. Third-year</span></p>
+        <p><span class="c3">student, genuinely fascinated by machine learning</span></p>
+        <p><span class="c3">and driven to build models that help organisations</span></p>
+        <p><span class="c3">grow their profit by a real, measurable margin.</span></p>
+        <p><span class="c1">"""</span></p>
+        <p>&nbsp;</p>
+        <p><span class="c2">def</span> <span class="c4">mission</span>(): <span class="c1">return</span> "ship useful models, not just notebooks"</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="avatar-glow"></div>
+    <div class="avatar-ring"></div>
+    <svg viewBox="0 0 300 300" width="100%" height="100%" style="position:relative;">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#123B44"/>
+          <stop offset="1" stop-color="#1FB6A6"/>
+        </linearGradient>
+        <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1B1420"/>
+          <stop offset="1" stop-color="#2E2233"/>
+        </linearGradient>
+      </defs>
+      <circle cx="150" cy="150" r="140" fill="url(#bgGrad)"/>
+      <!-- neck -->
+      <rect x="128" y="185" width="44" height="50" rx="16" fill="#E8B08C"/>
+      <!-- hair back / bun -->
+      <ellipse cx="150" cy="150" rx="78" ry="88" fill="url(#hairGrad)"/>
+      <circle cx="150" cy="72" r="26" fill="url(#hairGrad)"/>
+      <!-- face -->
+      <ellipse cx="150" cy="150" rx="58" ry="66" fill="#F0BC96"/>
+      <!-- hair front sweep -->
+      <path d="M92 118 Q150 70 208 118 Q205 96 150 88 Q95 96 92 118Z" fill="url(#hairGrad)"/>
+      <path d="M96 120 Q90 165 108 200" stroke="url(#hairGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M204 120 Q210 165 192 200" stroke="url(#hairGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <!-- sunglasses -->
+      <g>
+        <rect x="104" y="138" width="42" height="28" rx="10" fill="#141A22"/>
+        <rect x="154" y="138" width="42" height="28" rx="10" fill="#141A22"/>
+        <rect x="146" y="147" width="8" height="6" fill="#141A22"/>
+        <rect x="96" y="146" width="10" height="4" rx="2" fill="#141A22"/>
+        <rect x="194" y="146" width="10" height="4" rx="2" fill="#141A22"/>
+        <path d="M108 142 Q125 138 142 142" stroke="#3AD9C4" stroke-width="2" fill="none" opacity="0.7"/>
+        <path d="M158 142 Q175 138 192 142" stroke="#3AD9C4" stroke-width="2" fill="none" opacity="0.7"/>
+      </g>
+      <!-- smile -->
+      <path d="M136 182 Q150 192 164 182" stroke="#8A4B33" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- earrings -->
+      <circle cx="98" cy="176" r="4" fill="#FF6F59"/>
+      <circle cx="202" cy="176" r="4" fill="#FF6F59"/>
+      <!-- collar / top -->
+      <path d="M110 235 Q150 210 190 235 L200 260 L100 260 Z" fill="#0E7C71"/>
+    </svg>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-head"><span class="idx">01</span><h2>About</h2></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a third-year B.Tech Computer Science Engineering student specialising in Artificial Intelligence &amp; Machine Learning. What pulls me into this field isn't just the math or the code — it's the outcome: models that quietly make a business run better.</p>
+      <p>I'm especially drawn to work where machine learning meets real decision-making — the kind of projects where a well-built model can help an organisation cut costs, spot opportunities, or grow revenue by a measurable margin. That's the direction I want my internship and early career to take.</p>
+      <div>
+        <span class="focus-tag">#machine-learning</span>
+        <span class="focus-tag">#applied-ai</span>
+        <span class="focus-tag">#data-driven-decisions</span>
+        <span class="focus-tag">#always-learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><span class="idx">02</span><h2>Skills</h2></div>
+  <div class="skills-wrap">
+    <div class="skill-row">
+      <span class="skill-name">Python</span>
+      <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
+      <span class="skill-pct">85%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Machine Learning</span>
+      <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+      <span class="skill-pct">80%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">HTML &amp; CSS</span>
+      <div class="skill-track"><div class="skill-fill" data-pct="75"></div></div>
+      <span class="skill-pct">75%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Power BI</span>
+      <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
+      <span class="skill-pct">70%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">English (Speaking &amp; Writing)</span>
+      <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
+      <span class="skill-pct">90%</span>
+    </div>
+  </div>
+
+  <div class="mission">
+    <span class="mono-note">// what I'm building toward</span>
+    <h3>Models that move the business metric, not just the accuracy score</h3>
+    <p>My focus is on translating ML work into outcomes leadership actually cares about — efficiency, cost savings, and profit. I'm currently sharpening this through coursework, personal projects, and hands-on practice with real datasets.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head"><span class="idx">03</span><h2>Contact</h2></div>
+  <div class="contact-card">
+    <div class="contact-item">
+      <span class="label">EMAIL</span>
+      <a class="value" href="mailto:shreya6075@gmail.com">shreya6075@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">LOOKING FOR</span>
+      <div class="value">AI/ML Internships</div>
+    </div>
+    <div class="contact-item">
+      <span class="label">BASED IN</span>
+      <div class="value">India</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Shreya Singh — built to learn, built to ship.
+</footer>
+
+<script>
+  const bars = document.querySelectorAll('.skill-fill');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.width = e.target.dataset.pct + '%';
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  bars.forEach(b=>io.observe(b));
+</script>
+
+</body>
+</html>
